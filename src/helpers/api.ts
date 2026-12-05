@@ -481,6 +481,8 @@ export const getRecruiterFeedbackSeasons = async () => {
   return apiCall("/recruiter-feedback/seasons", {
     method: "GET",
   });
+};
+
 export const updateSeason = async (seasonId: string, body: any) => {
   if (body instanceof FormData) {
     return apiCall(`/seasons/${seasonId}`, {
