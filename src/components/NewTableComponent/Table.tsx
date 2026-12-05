@@ -164,6 +164,15 @@ const Table: React.FC<TableProps> = ({
                 ]
               : []),
           ]
+        : type === "feedback"
+        ? [
+            <Link
+              href={`/admin/feedback/${row.original.id}`}
+              key="view"
+            >
+              <MenuItem>View Feedback</MenuItem>
+            </Link>,
+          ]
         : type === "season"
           ? [
               <MenuItem

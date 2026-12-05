@@ -435,6 +435,18 @@ export const fetchEventById = async (eventId: any) => {
   return apiCall(`/events/${eventId}`);
 };
 
+export const fetchAllFeedbacks = async () => {
+  return apiCall("/admin/feedback", {
+    next: { tags: ["AllFeedbacks"] },
+  });
+};
+
+export const fetchFeedbackById = async (feedbackId: string) => {
+  return apiCall(`/admin/feedback/${feedbackId}`, {
+    next: { tags: ["FeedbackDetail"] },
+  });
+};
+
 export const addEvent = async (body: any) => {
   return apiCall(`/events`, {
     method: "POST",
@@ -455,6 +467,20 @@ export const addSeason = async (body: any) => {
       body: body,
     });
   }
+};
+
+export const addRecruiterFeedback = async (body: any) => {
+  return apiCall("/recruiter-feedback", {
+    method: "POST",
+    body,
+    recieveResponse: true,
+  });
+};
+
+export const getRecruiterFeedbackSeasons = async () => {
+  return apiCall("/recruiter-feedback/seasons", {
+    method: "GET",
+  });
 };
 
 export const updateSeason = async (seasonId: string, body: any) => {
